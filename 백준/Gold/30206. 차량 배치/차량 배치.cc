@@ -4,10 +4,12 @@
 using namespace std;
 
 vector<int> g[200001];
-vector<int> l[200001];
 bool visit[200001] = { false };
 
 int main() {
+	ios::sync_with_stdio(false);
+	cin.tie(nullptr);
+
 	int N, M;
 	cin >> N >> M;
 
@@ -23,12 +25,12 @@ int main() {
 	queue<int> q;
 	q.push(1);
 	visit[1] = true;
-	l[0].push_back(1);
-	int level = 0;
-	while (!q.empty()) {
-		level++;
-		int qsize = q.size();
 
+	long long result = 2;
+
+	while (!q.empty()) {
+		int qsize = q.size();
+		
 		for (int k = 0; k < qsize; k++) {
 			int x = q.front();
 			q.pop();
@@ -41,18 +43,13 @@ int main() {
 				if (!visit[y]) {
 					q.push(y);
 					visit[y] = true;
-					l[level].push_back(y);
 				}
 			}
 		}
-	}
 
-	long long result = 1; 
-	
-	for (int i = 0; i < level; i++) {
-		
-		result = result * (l[i].size() + 1);
+		result = result * (q.size() + 1);
 		result = result % 1000000007;
+
 	}
 
 	cout << result - 1;
