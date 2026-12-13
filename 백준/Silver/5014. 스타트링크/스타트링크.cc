@@ -16,22 +16,20 @@ int main() {
 	queue<int> q;
 	q.push(S);
 	visit[S] = true;
-	bool flag = false;
 	
 	int result = 0;
 	
-	while (!q.empty() && !flag) {
+	while (!q.empty()) {
 		int size = q.size();
 		
-		result++;
 
 		for (int i = 0; i < size; i++) {
 			int x = q.front();
 			q.pop();
 
 			if (x == G) {
-				flag = true;
-				break;
+				cout << result;
+				return 0;
 			}
 
 			if (x + U <= F && !visit[x + U]) {
@@ -45,11 +43,9 @@ int main() {
 			}
 		}
 
+		result++;
 	}
 
-	if (flag) cout << result - 1;
-	else cout << "use the stairs";
-
-
+	cout << "use the stairs";
 	return 0;
 }
