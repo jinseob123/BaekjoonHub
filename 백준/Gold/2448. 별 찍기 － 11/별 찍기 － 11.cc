@@ -1,66 +1,48 @@
 #include<iostream>
 #include<vector>
-#include<cmath>
-#include<algorithm>
+#include<string>
 using namespace std;
 
 vector<int> star_map[4096];
 
 void star_print(int n){
     for(int i = 0; i < n; i++){
-        int y = 0;
-        int x = star_map[i][y];
-        for(int j = 1; j < 2 * n; j++){
-            if(x == j){
-                cout << "*";
-                y++;
-                if(y == star_map[i].size()) continue;
-                x = star_map[i][y];
-            }
-            else{
-                cout << " ";
-            }
+        string temp(2 * n - 1, ' ');
+
+        for(int x : star_map[i]){
+            temp[x - 1] = '*';
         }
-        cout << "\n";
+        cout << temp << "\n";  
     }
 }
 
-// n은 시행 횟수 
-void star(int trialCount){
-    int N = 3 * pow(2, trialCount);
+void star(int size, int N){
+    if(size > N) return;
 
-    for(int i = 0; i < N/2; i++){
-        for(int j = 0; j < star_map[i].size(); j++){
-            int x = star_map[i][j];
-            int left = x - N / 2;
-            int right = x + N / 2;
-
-            star_map[N / 2 + i].push_back(left);
-            star_map[N / 2 + i].push_back(right);
+    int half = size / 2;
+    
+    for(int i = 0; i < half; i++){
+        for(int x : star_map[i]){
+            star_map[half + i].push_back(x - half);
+            star_map[half + i].push_back(x + half);
         }
-        sort(star_map[N/2 + i].begin(), star_map[N / 2 + i].end());
     }
+
+    star(size * 2, N);
 }
 
 int main(){
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
     int N;
     cin >> N;
     
-    star_map[0].push_back(N);
-    
-    star_map[1].push_back(N - 1);
-    star_map[1].push_back(N + 1);
+    star_map[0] = {N};
+    star_map[1] = {N - 1, N + 1};
+    star_map[2] = {N - 2, N - 1, N, N + 1, N + 2};
 
-    star_map[2].push_back(N - 2);
-    star_map[2].push_back(N - 1);
-    star_map[2].push_back(N);
-    star_map[2].push_back(N + 1);
-    star_map[2].push_back(N + 2);
-    
-    int t = log2(N/3);
-    for(int i = 1; i <= t; i++){
-        star(i);
-    }
+    star(6, N);
     star_print(N);
     
     return 0;
